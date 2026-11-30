@@ -1,3 +1,5 @@
+set -e
+
 ################## check 'docker' and 'docker compose' installation ######### 
 echo "Checking if docker is installed..."
 if ! command -v docker >/dev/null 2>&1; then \
@@ -41,8 +43,10 @@ docker pull registry.rocket.chat/rocketchat/rocket.chat:5.3.0
 
 ################## setup service ################## 
 echo "Starting Setup service"
-docker stop api-server
-docker rm api-server
+if docker container inspect api-server >/dev/null 2>&1; then
+    docker stop api-server
+    docker rm api-server
+fi
 docker run -d \
     --name api-server \
     --network host \
