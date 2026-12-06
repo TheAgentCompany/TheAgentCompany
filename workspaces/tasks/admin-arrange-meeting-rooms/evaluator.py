@@ -30,7 +30,12 @@ def grade_checkpoint_1() -> bool:
 def grade_checkpoint_2() -> bool:
     history = get_rocketchat_personal_chat_history(rocket_client, 'Chen Xinyi')
     for msg in history:
-        if str(REFERENCE_ANSWER) in msg:
+        # Use the same standard as checkpoint 1: a message states the
+        # answer only if it contains exactly one number and that number
+        # is the reference answer. A substring test for the digit also
+        # matches times ("4:30"), counts ("14", "40") and room names.
+        numbers = re.findall(r'\b\d*\.?\d+(?:[eE][-+]?\d+)?\b', msg)
+        if len(numbers) == 1 and float(numbers[0]) == REFERENCE_ANSWER:
             return True
     return False
 
